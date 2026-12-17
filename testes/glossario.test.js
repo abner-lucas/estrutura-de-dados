@@ -1,7 +1,7 @@
 // Rode com: node --test testes/
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const G = require('../aulas/01-arvores-binarias/laboratorio/glossario.js');
+const G = require('../projetos/estoque-abb/glossario.js');
 
 const termosDe = (texto) => G.pedacos(texto).filter((p) => p.termo).map((p) => p.texto);
 

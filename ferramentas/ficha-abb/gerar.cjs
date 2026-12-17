@@ -1,7 +1,7 @@
 // Gera a ficha do aluno do laboratório "Estoque com árvore binária de busca" em .docx.
 // O aluno baixa, preenche no Word / LibreOffice / Google Docs e devolve pelo SIGAA.
 // Uso (nesta pasta): npm install && npm run gerar
-// Saída: aulas/01-arvores-binarias/laboratorio/ficha-aluno-abb.docx
+// Saída: projetos/estoque-abb/ficha-aluno-abb.docx
 const fs = require('fs');
 const path = require('path');
 const {
@@ -9,7 +9,7 @@ const {
   AlignmentType, BorderStyle, ImageRun, HeadingLevel, LevelFormat, Footer, PageNumber, TableLayoutType, VerticalAlign,
 } = require('docx');
 
-const SAIDA = path.resolve(__dirname, '../../aulas/01-arvores-binarias/laboratorio/ficha-aluno-abb.docx');
+const SAIDA = path.resolve(__dirname, '../../projetos/estoque-abb/ficha-aluno-abb.docx');
 const FONTE = 'Arial';
 const COR = { tinta: '0F1B2D', apoio: '46566C', petroleo: '0A7A72', coral: 'B23A1C', fundoCab: 'DCE6F2', fundoPrev: 'FFF4E5', fundoSim: 'E3F4F2', fundoAviso: 'FFEDE7', linha: 'B8C4D2' };
 const LARG = 9638; // A4 com margens de 2 cm (11906 - 2 x 1134)

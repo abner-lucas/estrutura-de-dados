@@ -8,8 +8,8 @@ import {
 import { cupomPng } from './imagem';
 import { BotoesImagem } from './BotoesImagem';
 import { bipe } from './som';
-// a mesma regra usada pela página de conferência do professor (aulas/01-arvores-binarias/conferir/)
-import { codigoCupom } from '../../../conferir/codigo-cupom.mjs';
+// a mesma regra usada pela página de conferência do professor (projetos/avaliacao/)
+import { codigoCupom } from '../../../../../projetos/avaliacao/codigo-cupom.mjs';
 
 // ------------------------------------------------------------------ cupom de comprovante
 // Ao terminar uma missão, o simulador "imprime" um cupom com os dados sorteados e o resultado.

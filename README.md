@@ -25,13 +25,15 @@ estrutura-de-dados/
 ├── arvore3d.js       # Abertura: árvore binária de busca em 3D (Three.js), com plano B em SVG
 ├── testes/           # Testes da lógica: node --test testes/*.test.js
 ├── ferramentas/      # aplicar-identidade.cjs (paleta do portal) e ficha-abb/ (gera a ficha .docx)
+├── projetos/         # Projetos e laboratórios para o aluno (orientações, ficha) e a página oculta de avaliação
+│   ├── estoque-abb/  # Laboratório Estoque ABB: orientações passo a passo + ficha .docx
+│   └── avaliacao/    # Uso do professor, fora dos menus: corrigir as atividades (hoje, cupons do Estoque ABB)
 ├── docs/             # PDFs da disciplina (plano, listas, apostilas)
 └── aulas/
     └── 01-arvores-binarias/      # Apresentação da aula de árvores binárias de busca
         ├── index.html            # Apresentação pronta (gerada pelo build)
         ├── media/                # Vídeos e imagens renderizados com Remotion
         ├── fonte/                # Código-fonte da apresentação (React + Remotion)
-        ├── laboratorio/          # Orientações do laboratório (passo a passo) + ficha do aluno .docx
         └── simulador/            # Simulador Estoque ABB: a árvore como o depósito de uma loja
             ├── index.html        # Simulador pronto (gerado pelo build)
             ├── materiais/        # Exercícios do aluno (.ipynb) e cartões da árvore humana (PDF/HTML)
@@ -84,9 +86,9 @@ Conteúdo dos slides: `src/deck.tsx` · Animações: `src/remotion/` · Lógica 
 
 ## 🧪 Laboratório de árvores binárias
 
-Em `aulas/01-arvores-binarias/laboratorio/`: página para o aluno com o passo a passo de cada parte (o que fazer, o que vai ver, onde registrar na ficha), glossário de termos e a **ficha do aluno em .docx**, entregue pelo SIGAA. Para mudar a ficha, edite `ferramentas/ficha-abb/gerar.cjs` e rode `npm install` e `npm run gerar` nessa pasta. As capturas de tela ficam em `laboratorio/img/`.
+Em `projetos/estoque-abb/`: página para o aluno com o passo a passo de cada parte (o que fazer, o que vai ver, onde registrar na ficha), glossário de termos e a **ficha do aluno em .docx**, entregue pelo SIGAA. Para mudar a ficha, edite `ferramentas/ficha-abb/gerar.cjs` e rode `npm install` e `npm run gerar` nessa pasta. As capturas de tela ficam em `laboratorio/img/`.
 
-**Conferir cupons das Missões (uso do professor):** `aulas/01-arvores-binarias/conferir/` (não aparece nos menus). Digite os dados da imagem do cupom e a página diz se o código confere e se os dados seguem as regras da árvore. A regra do código está em `conferir/codigo-cupom.mjs`, a mesma usada pelo simulador.
+**Avaliação (uso do professor):** `projetos/avaliacao/` (não aparece nos menus; abra pela barra de endereço). Hoje tem a conferência dos cupons das Missões do Estoque ABB; outras atividades entram como uma opção a mais no seletor da página. Digite os dados da imagem do cupom e a página diz se o código confere e se os dados seguem as regras da árvore. A regra do código está em `projetos/avaliacao/codigo-cupom.mjs`, a mesma usada pelo simulador.
 
 ## 🧮 Simulador Estoque ABB
 

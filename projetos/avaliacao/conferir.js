@@ -1,5 +1,5 @@
 // Página de conferência dos cupons: monta o formulário igual ao cupom e confere ao digitar.
-import { MISSOES, PERCURSOS, codigoCupom, confere, coerencia } from './codigo-cupom.mjs?v=2026.11.26';
+import { MISSOES, PERCURSOS, codigoCupom, confere, coerencia } from './codigo-cupom.mjs?v=2026.12.17';
 
 const form = document.getElementById('form');
 const caixa = document.getElementById('campos');

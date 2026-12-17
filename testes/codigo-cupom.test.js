@@ -2,7 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 
-const carregar = () => import('../aulas/01-arvores-binarias/conferir/codigo-cupom.mjs');
+const carregar = () => import('../projetos/avaliacao/codigo-cupom.mjs');
 
 const cupom3 = { missao: 3, campos: ['26', 'Não', '69 → 48 → 34 → None', '0'], dataHora: '25/11/2026, 22:34' };
 

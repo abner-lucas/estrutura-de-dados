@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <title>Conferir cupom · Estoque ABB</title>
+    <title>Avaliação · Estrutura de Dados</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1b2d'/%3E%3Cpath d='M9 16l5 5 9-10' fill='none' stroke='%2335d0c0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
     <script>
         (function () {
@@ -16,7 +16,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../../../style.css?v=2026.11.26">
+    <link rel="stylesheet" href="../../style.css?v=2026.12.17">
     <style>
         .conf { max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; }
         .conf h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.03em; }
@@ -54,12 +54,30 @@
             .cupom-form label { grid-template-columns: 1fr; gap: 4px; }
             .dica { margin-left: 0; }
         }
+        .atividade-escolha { display: grid; gap: 6px; max-width: 520px; margin-bottom: 28px; font: 600 .8rem var(--f-mono); color: var(--tinta-3); }
+        .atividade-escolha select { height: 48px; padding: 0 12px; border-radius: 12px; border: 2px solid var(--ponteiro); background: var(--superficie); color: var(--tinta); font: 700 1rem var(--f-texto); }
+        .atividade h2 { font-size: 1.5rem; }
+        .atividade[hidden] { display: none; }
     </style>
 </head>
 <body>
     <main class="conf">
-        <p class="abertura-kicker"><span>Estoque ABB</span><span>uso do professor</span></p>
-        <h1>Conferir um cupom</h1>
+        <p class="abertura-kicker"><span>Estrutura de Dados</span><span>uso do professor</span></p>
+        <h1>Avaliação</h1>
+        <p class="lede">Ferramentas para corrigir as atividades e laboratórios do portal. Escolha a atividade.</p>
+
+        <!--
+            COMO ACRESCENTAR UMA ATIVIDADE: uma <option> no seletor abaixo, com value igual ao
+            data-atividade de uma nova <section class="atividade"> nesta página.
+        -->
+        <label class="atividade-escolha">Atividade
+            <select id="atividade">
+                <option value="estoque-abb">Laboratório Estoque ABB · cupons das Missões</option>
+            </select>
+        </label>
+
+        <section class="atividade" data-atividade="estoque-abb">
+        <h2>Conferir um cupom</h2>
         <p class="lede">Copie para cá o que está na imagem do cupom. A página refaz a conta do código e confere se os dados seguem as regras da árvore. Nada é enviado: a conta é feita no seu navegador.</p>
 
         <form id="form" novalidate>
@@ -80,8 +98,17 @@
             <p>O código depende só do que aparece no cupom: a missão, cada dado, o nº de erros e a data e hora até o minuto. Espaços, setas, colchetes, acentos e maiúsculas não importam (<code>69 → 48 → None</code> e <code>69-&gt;48-&gt;none</code> dão o mesmo código). Se um único número for trocado na imagem, o código deixa de bater.</p>
             <p>Limite: o simulador roda no navegador e o código-fonte é público, então quem estudasse o programa conseguiria montar um cupom falso com código válido. A página pega imagens editadas e cupons inventados à mão, que são os casos comuns.</p>
         </details>
+        </section>
     </main>
 
-    <script type="module" src="conferir.js?v=2026.11.26"></script>
+    <script>
+        // mostra só a seção da atividade escolhida
+        (function () {
+            var sel = document.getElementById("atividade");
+            var mostrar = function () { document.querySelectorAll(".atividade").forEach(function (s) { s.hidden = s.dataset.atividade !== sel.value; }); };
+            sel.addEventListener("change", mostrar); mostrar();
+        })();
+    </script>
+    <script type="module" src="conferir.js?v=2026.12.17"></script>
 </body>
 </html>
