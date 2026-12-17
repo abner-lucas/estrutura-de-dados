@@ -27,7 +27,7 @@ estrutura-de-dados/
 ├── ferramentas/      # aplicar-identidade.cjs (paleta do portal) e ficha-abb/ (gera a ficha .docx)
 ├── projetos/         # Projetos e laboratórios para o aluno (orientações, ficha) e a página oculta de avaliação
 │   ├── estoque-abb/  # Laboratório Estoque ABB: orientações passo a passo + ficha .docx
-│   └── avaliacao/    # Uso do professor, fora dos menus: corrigir as atividades (hoje, cupons do Estoque ABB)
+│   └── avaliacao/    # Uso do professor, fora dos menus: corrigir as atividades (hoje, fichas e cupons do Estoque ABB)
 ├── docs/             # PDFs da disciplina (plano, listas, apostilas)
 └── aulas/
     └── 01-arvores-binarias/      # Apresentação da aula de árvores binárias de busca
@@ -88,7 +88,7 @@ Conteúdo dos slides: `src/deck.tsx` · Animações: `src/remotion/` · Lógica 
 
 Em `projetos/estoque-abb/`: página para o aluno com o passo a passo de cada parte (o que fazer, o que vai ver, onde registrar na ficha), glossário de termos e a **ficha do aluno em .docx**, entregue pelo SIGAA. Para mudar a ficha, edite `ferramentas/ficha-abb/gerar.cjs` e rode `npm install` e `npm run gerar` nessa pasta. As capturas de tela ficam em `laboratorio/img/`.
 
-**Avaliação (uso do professor):** `projetos/avaliacao/` (não aparece nos menus; abra pela barra de endereço). Hoje tem a conferência dos cupons das Missões do Estoque ABB; outras atividades entram como uma opção a mais no seletor da página. Digite os dados da imagem do cupom e a página diz se o código confere e se os dados seguem as regras da árvore. A regra do código está em `projetos/avaliacao/codigo-cupom.mjs`, a mesma usada pelo simulador.
+**Avaliação (uso do professor):** `projetos/avaliacao/` (não aparece nos menus; abra pela barra de endereço). Hoje tem, para o Estoque ABB, a correção automática das fichas (PDF, DOCX, ODT, RTF, DOC ou EPUB, uma ou várias de uma vez: lê nomes do grupo, turma, respostas e imagens, dá a nota por item, aceita ajuste à mão e gera a planilha CSV; leitura em `ler-ficha.mjs`, critérios em `corrigir-abb.mjs`) e a conferência dos cupons das Missões; outras atividades entram como uma opção a mais no seletor da página. Digite os dados da imagem do cupom e a página diz se o código confere e se os dados seguem as regras da árvore. A regra do código está em `projetos/avaliacao/codigo-cupom.mjs`, a mesma usada pelo simulador.
 
 ## 🧮 Simulador Estoque ABB
 
