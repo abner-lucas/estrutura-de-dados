@@ -130,7 +130,8 @@ $('#baixar-csv').addEventListener('click', () => {
         const ant = porAluno.get(k);
         if (!ant || nota > ant.nota) porAluno.set(k, { nome: n, turma: r.turma, nota, arquivo: r.arquivo, matricula: matriculaDoArquivo(r.arquivo), grupo: r.nomes.filter((x) => x !== n).join(', '), avisos: [...(r.erro ? [r.erro] : []), ...r.alertas].join(' | ') });
     }
-    const cel = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    // texto vindo da ficha do aluno não pode virar fórmula no Excel (=, +, -, @ no início)
+    const cel = (v) => { const t = String(v ?? ''); return `"${(/^[=+\-@\t\r]/.test(t) ? "'" + t : t).replace(/"/g, '""')}"`; };
     const crits = CRITERIOS.map((c) => `C${c.n} ${c.titulo} (${String(c.max).replace('.', ',')})`);
     const linhas = [['Aluno', 'Turma', 'Nota', ...crits, 'Grupo', 'Arquivo', 'Matrícula (arquivo)', 'Avisos'].map(cel).join(';')];
     const ordenado = [...porAluno.values()].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
